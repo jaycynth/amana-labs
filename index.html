@@ -1,0 +1,817 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Amana Labs — Identity that survives what mobile money can't protect</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --espresso: #2A160C;
+    --espresso-2: #3A2013;
+    --rust: #C1440E;
+    --amber: #E8890C;
+    --sand: #F7ECDD;
+    --sand-2: #EFDFC8;
+    --ink: #241207;
+    --ink-soft: #5C4632;
+    --lcd-bg: #16210B;
+    --lcd-bg-2: #1D2C0F;
+    --lcd-fg: #B7F27A;
+    --lcd-fg-dim: #6F9A47;
+    --white: #FFFDF9;
+    --max-w: 1120px;
+  }
+
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    * { animation-duration: 0.001ms !important; animation-iteration-count: 1 !important; transition-duration: 0.001ms !important; }
+  }
+
+  body {
+    margin: 0;
+    background: var(--sand);
+    color: var(--ink);
+    font-family: 'IBM Plex Sans', sans-serif;
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1, h2, h3 {
+    font-family: 'Fraunces', serif;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    margin: 0;
+  }
+
+  a { color: inherit; }
+
+  .wrap {
+    max-width: var(--max-w);
+    margin: 0 auto;
+    padding: 0 28px;
+  }
+
+  /* ---------- Top bar ---------- */
+  .topbar {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: rgba(247, 236, 221, 0.88);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid rgba(36, 18, 7, 0.08);
+  }
+  .topbar .wrap {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 64px;
+  }
+  .wordmark {
+    font-family: 'Fraunces', serif;
+    font-weight: 700;
+    font-size: 20px;
+    letter-spacing: -0.01em;
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+    text-decoration: none;
+    color: var(--ink);
+  }
+  .wordmark span.tag {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11px;
+    font-weight: 500;
+    color: var(--rust);
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+  nav.toplinks {
+    display: flex;
+    gap: 28px;
+    font-size: 14px;
+    font-weight: 500;
+  }
+  nav.toplinks a {
+    text-decoration: none;
+    color: var(--ink-soft);
+    transition: color 0.2s ease;
+  }
+  nav.toplinks a:hover, nav.toplinks a:focus-visible { color: var(--rust); }
+
+  /* ---------- Hero ---------- */
+  .hero {
+    padding: 76px 0 96px;
+  }
+  .hero .wrap {
+    display: grid;
+    grid-template-columns: 1.05fr 0.95fr;
+    gap: 56px;
+    align-items: center;
+  }
+  .eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 12px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--rust);
+    background: rgba(193, 68, 14, 0.09);
+    border: 1px solid rgba(193, 68, 14, 0.25);
+    padding: 6px 12px;
+    border-radius: 100px;
+    margin-bottom: 22px;
+  }
+  .eyebrow::before {
+    content: '';
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    background: var(--rust);
+    display: inline-block;
+  }
+  h1.headline {
+    font-size: clamp(34px, 4.4vw, 52px);
+    line-height: 1.08;
+    color: var(--ink);
+    margin-bottom: 22px;
+  }
+  h1.headline em {
+    font-style: italic;
+    color: var(--rust);
+  }
+  .sub {
+    font-size: 17px;
+    color: var(--ink-soft);
+    max-width: 46ch;
+    margin-bottom: 32px;
+  }
+  .cta-row { display: flex; gap: 14px; flex-wrap: wrap; }
+  .btn {
+    font-family: 'IBM Plex Sans', sans-serif;
+    font-weight: 600;
+    font-size: 14.5px;
+    padding: 13px 22px;
+    border-radius: 8px;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+    border: 1px solid transparent;
+  }
+  .btn:hover { transform: translateY(-1px); }
+  .btn-primary {
+    background: var(--rust);
+    color: var(--white);
+    box-shadow: 0 4px 14px rgba(193, 68, 14, 0.28);
+  }
+  .btn-primary:hover { box-shadow: 0 6px 18px rgba(193, 68, 14, 0.36); }
+  .btn-ghost {
+    background: transparent;
+    color: var(--ink);
+    border-color: rgba(36, 18, 7, 0.22);
+  }
+  .btn-ghost:hover { border-color: var(--rust); color: var(--rust); }
+
+  /* ---------- Phone / USSD terminal (signature element) ---------- */
+  .phone-stage {
+    display: flex;
+    justify-content: center;
+  }
+  .phone {
+    width: 280px;
+    background: linear-gradient(160deg, #4A2E1C, #2A160C 60%);
+    border-radius: 34px;
+    padding: 18px 18px 26px;
+    box-shadow: 0 30px 60px -20px rgba(42, 22, 12, 0.5), 0 2px 0 rgba(255,255,255,0.04) inset;
+    position: relative;
+  }
+  .phone::before {
+    content: '';
+    position: absolute;
+    top: 10px; left: 50%;
+    transform: translateX(-50%);
+    width: 46px; height: 5px;
+    border-radius: 4px;
+    background: rgba(0,0,0,0.35);
+  }
+  .screen {
+    margin-top: 18px;
+    background: radial-gradient(120% 140% at 30% 0%, var(--lcd-bg-2), var(--lcd-bg) 70%);
+    border-radius: 10px;
+    padding: 16px 14px;
+    min-height: 210px;
+    font-family: 'IBM Plex Mono', monospace;
+    color: var(--lcd-fg);
+    font-size: 12.5px;
+    line-height: 1.65;
+    box-shadow: inset 0 0 0 1px rgba(183, 242, 122, 0.12), inset 0 8px 24px rgba(0,0,0,0.45);
+    white-space: pre-wrap;
+    position: relative;
+    overflow: hidden;
+  }
+  .screen::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: repeating-linear-gradient(
+      to bottom,
+      rgba(0,0,0,0.09) 0px,
+      rgba(0,0,0,0.09) 1px,
+      transparent 1px,
+      transparent 3px
+    );
+    pointer-events: none;
+  }
+  .screen .cursor {
+    display: inline-block;
+    width: 7px; height: 12px;
+    background: var(--lcd-fg);
+    vertical-align: middle;
+    margin-left: 2px;
+    animation: blink 1s steps(1) infinite;
+  }
+  @keyframes blink { 50% { opacity: 0; } }
+  .screen .dim { color: var(--lcd-fg-dim); }
+
+  .keypad {
+    margin-top: 16px;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+  }
+  .key {
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(255,255,255,0.09);
+    color: var(--sand);
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 13px;
+    font-weight: 600;
+    padding: 10px 0;
+    border-radius: 7px;
+    cursor: pointer;
+    transition: background 0.15s ease, transform 0.1s ease;
+    text-align: center;
+  }
+  .key:hover, .key:focus-visible { background: rgba(232, 137, 12, 0.28); }
+  .key:active { transform: scale(0.96); }
+  .key.wide { grid-column: span 3; background: rgba(193, 68, 14, 0.22); border-color: rgba(193,68,14,0.4); }
+  .key.wide:hover { background: rgba(193, 68, 14, 0.36); }
+  .key.reset { background: rgba(255,255,255,0.04); color: var(--ink-soft); }
+
+  .phone-caption {
+    text-align: center;
+    font-size: 12.5px;
+    color: var(--ink-soft);
+    margin-top: 14px;
+    font-family: 'IBM Plex Mono', monospace;
+  }
+
+  /* ---------- Section shells ---------- */
+  section { padding: 88px 0; }
+  .dark { background: var(--espresso); color: var(--sand); }
+  .dark .ink-soft-on-dark { color: rgba(247, 236, 221, 0.68); }
+  .section-head {
+    max-width: 640px;
+    margin-bottom: 48px;
+  }
+  .kicker {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 12px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--amber);
+    margin-bottom: 12px;
+    display: block;
+  }
+  .dark .kicker { color: var(--amber); }
+  section:not(.dark) .kicker { color: var(--rust); }
+  h2.section-title {
+    font-size: clamp(28px, 3.2vw, 38px);
+    line-height: 1.15;
+  }
+  .section-sub {
+    margin-top: 14px;
+    font-size: 16px;
+    color: var(--ink-soft);
+  }
+  .dark .section-sub { color: rgba(247, 236, 221, 0.72); }
+
+  /* ---------- Problem cards ---------- */
+  .grid-3 {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+  }
+  .grid-4 {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+  }
+  .flagship-badge {
+    display: inline-block;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 10.5px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--rust);
+    background: rgba(193, 68, 14, 0.1);
+    border: 1px solid rgba(193, 68, 14, 0.3);
+    padding: 3px 9px;
+    border-radius: 100px;
+    margin-bottom: 12px;
+  }
+  .card.service-card { display: flex; flex-direction: column; }
+  .card.service-card .card-link {
+    margin-top: 14px;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 12.5px;
+    color: var(--rust);
+    text-decoration: none;
+  }
+  .card.service-card .card-link:hover { text-decoration: underline; }
+  .card {
+    background: var(--white);
+    border-radius: 14px;
+    padding: 26px 24px;
+    box-shadow: 0 10px 30px -18px rgba(42, 22, 12, 0.25);
+  }
+  .dark .card {
+    background: var(--espresso-2);
+    box-shadow: none;
+    border: 1px solid rgba(247,236,221,0.08);
+  }
+  .card .num {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 13px;
+    color: var(--rust);
+    margin-bottom: 14px;
+    display: block;
+  }
+  .dark .card .num { color: var(--amber); }
+  .card h3 {
+    font-size: 18px;
+    margin-bottom: 10px;
+  }
+  .card p {
+    font-size: 14.5px;
+    color: var(--ink-soft);
+    margin: 0;
+  }
+  .dark .card p { color: rgba(247, 236, 221, 0.7); }
+  .dark .card h3 { color: var(--sand); }
+
+  .root-cause {
+    margin-top: 36px;
+    padding: 20px 24px;
+    border-left: 3px solid var(--amber);
+    background: rgba(232, 137, 12, 0.08);
+    border-radius: 0 10px 10px 0;
+    font-size: 15px;
+    font-style: italic;
+    color: var(--sand);
+  }
+
+  /* ---------- Solution: flow diagram ---------- */
+  .flow {
+    display: flex;
+    align-items: stretch;
+    gap: 0;
+    margin-top: 12px;
+    overflow-x: auto;
+    padding-bottom: 8px;
+  }
+  .flow-step {
+    flex: 1;
+    min-width: 190px;
+    background: var(--white);
+    border-radius: 14px;
+    padding: 22px 18px;
+    box-shadow: 0 10px 30px -18px rgba(42, 22, 12, 0.25);
+    position: relative;
+  }
+  .flow-step + .flow-step { margin-left: 34px; }
+  .flow-step::before {
+    content: '→';
+    position: absolute;
+    left: -28px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 20px;
+    color: var(--amber);
+    font-weight: 700;
+  }
+  .flow-step .step-icon {
+    width: 42px; height: 42px;
+    border-radius: 50%;
+    background: var(--rust);
+    color: white;
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'IBM Plex Mono', monospace;
+    font-weight: 700;
+    font-size: 15px;
+    margin-bottom: 16px;
+  }
+  .flow-step h3 { font-size: 15.5px; margin-bottom: 8px; }
+  .flow-step p { font-size: 13px; color: var(--ink-soft); margin: 0; }
+
+  /* ---------- AI panels ---------- */
+  .ai-panel {
+    display: grid;
+    grid-template-columns: 90px 1fr;
+    gap: 24px;
+    background: var(--espresso-2);
+    border: 1px solid rgba(247,236,221,0.08);
+    border-radius: 16px;
+    padding: 28px;
+    align-items: start;
+  }
+  .ai-panel + .ai-panel { margin-top: 20px; }
+  .ai-badge {
+    width: 90px; height: 90px;
+    border-radius: 50%;
+    background: linear-gradient(160deg, var(--amber), var(--rust));
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'IBM Plex Mono', monospace;
+    font-weight: 700;
+    color: white;
+    font-size: 13px;
+    text-align: center;
+  }
+  .ai-panel h3 {
+    color: var(--sand);
+    font-size: 20px;
+    margin-bottom: 10px;
+  }
+  .ai-panel p {
+    color: rgba(247, 236, 221, 0.72);
+    font-size: 15px;
+    margin: 0;
+  }
+
+  /* ---------- Why now ---------- */
+  .why-list {
+    display: flex;
+    flex-direction: column;
+    gap: 26px;
+  }
+  .why-item {
+    display: grid;
+    grid-template-columns: 44px 1fr;
+    gap: 20px;
+  }
+  .why-mark {
+    width: 44px; height: 44px;
+    border-radius: 10px;
+    background: rgba(193, 68, 14, 0.1);
+    color: var(--rust);
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'IBM Plex Mono', monospace;
+    font-weight: 700;
+  }
+  .why-item h3 { font-size: 17px; margin-bottom: 6px; }
+  .why-item p { font-size: 14.5px; color: var(--ink-soft); margin: 0; }
+
+  /* ---------- Team ---------- */
+  .team-card {
+    display: grid;
+    grid-template-columns: 84px 1fr;
+    gap: 22px;
+    background: var(--white);
+    border-radius: 16px;
+    padding: 28px;
+    box-shadow: 0 10px 30px -18px rgba(42, 22, 12, 0.25);
+    align-items: center;
+  }
+  .avatar {
+    width: 84px; height: 84px;
+    border-radius: 50%;
+    background: var(--rust);
+    display: flex; align-items: center; justify-content: center;
+    color: white;
+    font-family: 'Fraunces', serif;
+    font-weight: 700;
+    font-size: 28px;
+  }
+  .team-card h3 { font-size: 18px; margin-bottom: 8px; }
+  .team-card p { font-size: 14.5px; color: var(--ink-soft); margin: 0; }
+  .role-open {
+    margin-top: 18px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+  }
+  .role-card {
+    background: var(--sand-2);
+    border-radius: 12px;
+    padding: 18px 20px;
+  }
+  .role-card h4 {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 12.5px;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--rust);
+    margin: 0 0 8px;
+  }
+  .role-card p { font-size: 13.5px; color: var(--ink-soft); margin: 0; }
+
+  /* ---------- Footer / ask ---------- */
+  footer.dark {
+    padding: 84px 0 56px;
+  }
+  .footer-grid {
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;
+    gap: 48px;
+    align-items: start;
+  }
+  .footer-cta h2 { color: var(--sand); font-size: clamp(26px, 3vw, 34px); margin-bottom: 16px; }
+  .footer-cta p { color: rgba(247,236,221,0.72); font-size: 15.5px; max-width: 44ch; margin-bottom: 26px; }
+  .contact-list { display: flex; flex-direction: column; gap: 10px; }
+  .contact-list a, .contact-list span {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 14px;
+    color: var(--sand);
+    text-decoration: none;
+    display: flex; align-items: center; gap: 10px;
+  }
+  .contact-list a:hover { color: var(--amber); }
+  .foot-bottom {
+    margin-top: 64px;
+    padding-top: 24px;
+    border-top: 1px solid rgba(247,236,221,0.1);
+    font-size: 12.5px;
+    color: rgba(247,236,221,0.45);
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  /* ---------- Responsive ---------- */
+  @media (max-width: 880px) {
+    .hero .wrap { grid-template-columns: 1fr; }
+    .phone-stage { order: -1; margin-bottom: 12px; }
+    .grid-3 { grid-template-columns: 1fr; }
+    .grid-4 { grid-template-columns: 1fr; }
+    .ai-panel { grid-template-columns: 64px 1fr; }
+    .ai-badge { width: 64px; height: 64px; font-size: 11px; }
+    .team-card { grid-template-columns: 64px 1fr; }
+    .avatar { width: 64px; height: 64px; font-size: 22px; }
+    .role-open { grid-template-columns: 1fr; }
+    .footer-grid { grid-template-columns: 1fr; }
+    .flow { flex-direction: column; }
+    .flow-step + .flow-step { margin-left: 0; margin-top: 34px; }
+    .flow-step::before { content: '↓'; left: 50%; top: -28px; transform: translateX(-50%); }
+    nav.toplinks { display: none; }
+  }
+  @media (max-width: 1080px) and (min-width: 881px) {
+    .grid-4 { grid-template-columns: repeat(2, 1fr); }
+  }
+
+  /* Focus visibility */
+  a:focus-visible, button:focus-visible, .key:focus-visible {
+    outline: 2px solid var(--rust);
+    outline-offset: 2px;
+  }
+
+  /* Scroll reveal */
+  .reveal {
+    opacity: 0;
+    transform: translateY(14px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+  }
+  .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+</style>
+</head>
+<body>
+
+  <div class="topbar">
+    <div class="wrap">
+      <a href="#top" class="wordmark">Amana Labs <span class="tag">security &amp; trust</span></a>
+      <nav class="toplinks">
+        <a href="#services">Services</a>
+        <a href="#amana-id">Amana ID</a>
+        <a href="#why">Why Us</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </div>
+  </div>
+
+  <header class="hero" id="top">
+    <div class="wrap">
+      <div>
+        <span class="eyebrow">Mobile Security · Digital Identity ·</span>
+        <h1 class="headline">Mobile security built for how <em>Kenya</em> actually uses phones.</h1>
+        <p class="sub">Amana Labs works across mobile application security, mobile money fraud defense, digital forensics, and coercion-resistant identity recovery — so the person holding the phone is never the single point of failure.</p>
+        <div class="cta-row">
+          <a class="btn btn-primary" href="#services">Explore our work ↓</a>
+          <a class="btn btn-ghost" href="#amana-id">See Amana ID</a>
+        </div>
+      </div>
+      <div class="phone-stage" id="terminal-scroll">
+        <div class="phone">
+          <div class="screen" id="screen" aria-live="polite"></div>
+          <div class="keypad" id="keypad"></div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <section id="services">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="kicker">What We Do</span>
+        <h2 class="section-title">Four practice areas, one underlying question: can the person be trusted, or only the SIM in their pocket?</h2>
+      </div>
+      <div class="grid-4">
+        <div class="card service-card reveal">
+          <h3>Amana ID</h3>
+          <p>SIM-independent, coercion-resistant identity recovery for mobile money — device-local keys, guardian-based social recovery over SMS/USSD.</p>
+        </div>
+        <div class="card service-card reveal">
+          <h3>Mobile App Security</h3>
+          <p>Security review for Android and iOS fintech apps — authentication flows, key storage, API abuse paths, and CI/CD pipeline gaps.</p>
+        </div>
+        <div class="card service-card reveal">
+          <h3>Fraud &amp; Reconciliation Defense</h3>
+          <p>SIM-swap pattern analysis, Paybill/Till fraud triage, and statement reconciliation support for SACCOs, agents, and PSPs.</p>
+        </div>
+        <div class="card service-card reveal">
+          <h3>Mobile Digital Forensics</h3>
+          <p>Evidence-grade extraction and analysis for compromised or disputed mobile money devices and SIM-swap incidents.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="why" >
+    <div class="wrap">
+      <div class="section-head">
+        <span class="kicker">Why Amana Labs</span>
+        <h2 class="section-title">Built from inside the systems we secure — not from the outside looking in.</h2>
+      </div>
+      <div class="why-list">
+        <div class="why-item reveal">
+          <div class="why-mark">01</div>
+          <div>
+            <h3>Built from the inside</h3>
+            <p>Direct experience with Daraja/M-Pesa integration, financial-grade Android development, and CI/CD for large-scale fintech apps — the same systems each service area works on.</p>
+          </div>
+        </div>
+        <div class="why-item reveal">
+          <div class="why-mark">02</div>
+          <div>
+            <h3>Research-grade rigor</h3>
+            <p>Amana ID is grounded in a formal PhD research proposal covering the full 2×2 operating envelope — device capability × network condition — refined through supervisor review.</p>
+          </div>
+        </div>
+        <div class="why-item reveal">
+          <div class="why-mark">03</div>
+          <div>
+            <h3>Already stress-tested</h3>
+            <p>An earlier identity design was already red-teamed for PII and brute-force risk under Kenya's Data Protection Act 2019.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+
+  <footer class="dark" id="contact">
+    <div class="wrap">
+      <div class="footer-grid">
+        <div class="footer-cta">
+          <h2>Security built for how mobile money actually works here.</h2>
+          <p>Amana Labs is a pre-incorporation security practice based in Nairobi. Reach out to discuss an app security audit, a fraud or reconciliation review, a forensics engagement, or the Amana ID research.</p>
+        </div>
+        <div class="contact-list">
+          <a href="mailto:hello@amanalabs.dev">✉ hello@amanalabs.dev</a>
+          <a href="#" target="_blank" rel="noopener">in/juliana-k-05037622a/</a>
+          <a href="#" target="_blank" rel="noopener">↗ github.com/jaycynth</a>
+          <span>📍 Nairobi, Kenya</span>
+        </div>
+      </div>
+      <div class="foot-bottom">
+        <span>Amana Labs — mobile app security, fraud defense, digital forensics, and identity recovery.</span>
+        <span>© 2026. amana-labs.</span>
+      </div>
+    </div>
+  </footer>
+
+<script>
+  // ---------- Amana Labs services simulator ----------
+  const screenEl = document.getElementById('screen');
+  const keypadEl = document.getElementById('keypad');
+
+  const CURSOR = '<span class="cursor"></span>';
+
+  const states = {
+    start: {
+      text: () => `AMANA LABS\n${'—'.repeat(18)}\nDial *483# to view\nour services.${CURSOR}`,
+      keys: [{ label: 'Dial *483#', action: 'home', wide: true }]
+    },
+    home: {
+      text: () => `AMANA LABS\n${'—'.repeat(18)}\n1. Amana ID (recovery)\n2. App security\n3. Fraud &amp; recon defense\n4. Mobile forensics${CURSOR}`,
+      keys: [
+        { label: '1', action: 'amanaMenu' },
+        { label: '2', action: 'infoAppSec' },
+        { label: '3', action: 'infoFraud' },
+        { label: '4', action: 'infoForensics' },
+      ]
+    },
+
+    amanaMenu: {
+      text: () => `AMANA ID\n${'—'.repeat(18)}\n1. Start recovery\n2. Guardian status\n3. Report device lost\n0. Back${CURSOR}`,
+      keys: [
+        { label: '1', action: 'phrase' },
+        { label: '2', action: 'status' },
+        { label: '3', action: 'lost' },
+        { label: '0', action: 'home', reset: true },
+      ]
+    },
+    phrase: {
+      text: () => `RECOVERY — STEP 1\n${'—'.repeat(18)}\nEnter your safe phrase\nto continue.\n\n<span class="dim">Gemini is listening for\ncontext, not just words.</span>${CURSOR}`,
+      keys: [
+        { label: 'Safe phrase', action: 'safe' },
+        { label: 'Duress phrase', action: 'duress' },
+        { label: '0. Back', action: 'amanaMenu' },
+      ]
+    },
+    safe: {
+      text: () => `VERIFYING${CURSOR}\n${'—'.repeat(18)}\nChecking with guardians…\n\n<span class="dim">2 of 3 shares confirmed.</span>\nIdentity restored.\nWelcome back.`,
+      keys: [{ label: '0. Back to services', action: 'home', reset: true }]
+    },
+    duress: {
+      text: () => `SESSION PAUSED\n${'—'.repeat(18)}\n<span class="dim">Coercion pattern flagged.</span>\nGuardians notified\nsilently. No funds\nreleased this session.`,
+      keys: [{ label: '0. Back to services', action: 'home', reset: true }]
+    },
+    status: {
+      text: () => `GUARDIAN STATUS\n${'—'.repeat(18)}\nGuardian A — active\nGuardian B — active\nGuardian C — pending\n\n<span class="dim">Threshold: 2 of 3</span>${CURSOR}`,
+      keys: [{ label: '0. Back', action: 'amanaMenu' }]
+    },
+    lost: {
+      text: () => `DEVICE REPORTED\n${'—'.repeat(18)}\nThis device is now\nflagged lost.\n\n<span class="dim">Recovery via guardians\nis now the only path\nback in — not a SIM\nswap.</span>${CURSOR}`,
+      keys: [{ label: '0. Back', action: 'amanaMenu' }]
+    },
+
+    infoAppSec: {
+      text: () => `APP SECURITY\n${'—'.repeat(18)}\nAuth flows, key storage,\nAPI abuse, and CI/CD\ngaps in Android/iOS\nfintech apps.${CURSOR}`,
+      keys: [{ label: '0. Back', action: 'home' }]
+    },
+    infoFraud: {
+      text: () => `FRAUD &amp; RECON\n${'—'.repeat(18)}\nSIM-swap pattern review,\nPaybill/Till fraud triage,\nreconciliation support\nfor SACCOs &amp; PSPs.${CURSOR}`,
+      keys: [{ label: '0. Back', action: 'home' }]
+    },
+    infoForensics: {
+      text: () => `MOBILE FORENSICS\n${'—'.repeat(18)}\nEvidence-grade extraction\n&amp; analysis for compromised\nor disputed mobile\nmoney devices.${CURSOR}`,
+      keys: [{ label: '0. Back', action: 'home' }]
+    }
+  };
+
+  function render(stateKey) {
+    const state = states[stateKey];
+    screenEl.innerHTML = state.text();
+    keypadEl.innerHTML = '';
+    state.keys.forEach(k => {
+      const btn = document.createElement('div');
+      btn.className = 'key' + (k.wide ? ' wide' : '') + (k.reset ? ' reset' : '');
+      btn.tabIndex = 0;
+      btn.setAttribute('role', 'button');
+      btn.textContent = k.label;
+      const go = () => render(k.action);
+      btn.addEventListener('click', go);
+      btn.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); go(); } });
+      keypadEl.appendChild(btn);
+    });
+  }
+
+  render('start');
+
+  // ---------- Scroll reveal ----------
+  const revealEls = document.querySelectorAll('.reveal');
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+        io.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.15 });
+  revealEls.forEach(el => io.observe(el));
+</script>
+
+</body>
+</html>
